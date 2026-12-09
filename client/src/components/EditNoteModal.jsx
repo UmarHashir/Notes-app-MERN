@@ -15,13 +15,19 @@ function EditNoteModal({
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
   } = useForm();
+
+  const selectedColor = watch("color");
 
   useEffect(() => {
     if (note) {
       reset({
         title: note.title,
         content: note.content,
+        category: note.category || "Personal",
+        color: note.color || "slate",
       });
     }
   }, [note, reset]);
@@ -66,13 +72,51 @@ function EditNoteModal({
         >
 
           <input
-            {...register("title")}
+            {...register("title", { required: true })}
+            placeholder="Title"
             className="w-full p-3 bg-slate-800 rounded-xl"
           />
 
+          <select
+            {...register("category")}
+            className="w-full p-3 bg-slate-800 rounded-xl"
+          >
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Ideas">Ideas</option>
+          </select>
+
+          <div className="flex gap-3">
+            <input type="hidden" {...register("color")} />
+            {[
+              ["blue", "bg-blue-500"],
+              ["green", "bg-green-500"],
+              ["yellow", "bg-yellow-500"],
+              ["red", "bg-red-500"],
+              ["slate", "bg-slate-500"],
+            ].map(([value, bg]) => (
+              <button
+                key={value}
+                type="button"
+                aria-label={`Color ${value}`}
+                onClick={() =>
+                  setValue("color", value, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  })
+                }
+                className={`w-6 h-6 rounded-full ${bg} ${
+                  selectedColor === value ? "ring-2 ring-white" : ""
+                }`}
+              />
+            ))}
+          </div>
+
           <textarea
             rows="6"
-            {...register("content")}
+            {...register("content", { required: true })}
+            placeholder="Write note..."
             className="w-full p-3 bg-slate-800 rounded-xl"
           />
 

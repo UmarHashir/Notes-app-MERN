@@ -3,23 +3,22 @@ const asyncHandler = require("../utils/asyncHandler");
 
 // GET ALL NOTES (USER SPECIFIC)
 const getNotes = asyncHandler(async (req, res) => {
-  console.log("REQ USER:", req.user);
-
   const notes = await Note.find({
-  user: req.user.userId,
-});
-
- 
+    user: req.user.userId,
+  }).sort({ createdAt: -1 });
 
   res.json(notes);
 });
 
 // CREATE NOTE
 const createNote = asyncHandler(async (req, res) => {
-    
   const { title, content, category, color } = req.body;
 
-  
+  if (!title?.trim() || !content?.trim()) {
+    res.status(400);
+    throw new Error("Title and content are required");
+  }
+
   const note = await Note.create({
     title,
     content,
@@ -62,8 +61,29 @@ const updateNote = asyncHandler(async (req, res) => {
     throw new Error("Access denied");
   }
 
-  note.title = req.body.title || note.title;
-  note.content = req.body.content || note.content;
+  if (req.body.title !== undefined) {
+    if (!req.body.title.trim()) {
+      res.status(400);
+      throw new Error("Title cannot be empty");
+    }
+    note.title = req.body.title;
+  }
+
+  if (req.body.content !== undefined) {
+    if (!req.body.content.trim()) {
+      res.status(400);
+      throw new Error("Content cannot be empty");
+    }
+    note.content = req.body.content;
+  }
+
+  if (req.body.category !== undefined) {
+    note.category = req.body.category;
+  }
+
+  if (req.body.color !== undefined) {
+    note.color = req.body.color;
+  }
 
   const updatedNote = await note.save();
 
