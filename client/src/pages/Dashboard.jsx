@@ -195,11 +195,15 @@ function Dashboard() {
                         </div>
 
                         <h2 className="text-3xl font-bold">
-                            No Notes Yet
+                            {search
+                                ? "No Matching Notes"
+                                : "No Notes Yet"}
                         </h2>
 
                         <p className="text-slate-400 mt-3">
-                            Create your first note and start organizing your ideas.
+                            {search
+                                ? `No notes match "${search}". Try a different keyword.`
+                                : "Create your first note and start organizing your ideas."}
                         </p>
 
                     </div>

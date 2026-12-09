@@ -3,8 +3,9 @@ import { useForm } from "react-hook-form";
 import { Eye, EyeOff, UserPlus } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import axios from "axios";
 import api from "../api/axios";
+import AuthBranding from "../components/AuthBranding";
+import DemoLoginButton from "../components/DemoLoginButton";
 function Register() {
     const navigate = useNavigate();
 
@@ -68,12 +69,14 @@ function Register() {
 
             <div className="w-full max-w-md bg-slate-900/70 backdrop-blur-lg border border-slate-800 rounded-3xl p-8 shadow-2xl">
 
-                <h1 className="text-3xl font-bold text-white text-center mb-2">
+                <AuthBranding />
+
+                <h1 className="text-2xl font-bold text-white text-center mb-2">
                     Create Account
                 </h1>
 
                 <p className="text-slate-400 text-center mb-8">
-                    Join Notes App
+                    Create your free account to start organizing your notes
                 </p>
 
                 <form
@@ -241,6 +244,8 @@ function Register() {
                     </button>
 
                 </form>
+
+                <DemoLoginButton />
 
                 <p className="text-center text-slate-400 mt-6">
                     Already have an account?{" "}
